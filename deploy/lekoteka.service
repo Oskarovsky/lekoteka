@@ -1,0 +1,25 @@
+[Unit]
+Description=Lekoteka — organizer leczenia rodziny
+Documentation=https://github.com/Oskarovsky/lekoteka
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lekoteka
+Group=lekoteka
+WorkingDirectory=/opt/lekoteka
+EnvironmentFile=-/opt/lekoteka/lekoteka.env
+Environment=ADDR=127.0.0.1:8092
+ExecStart=/opt/lekoteka/lekoteka
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/lekoteka
+
+[Install]
+WantedBy=multi-user.target

@@ -9,7 +9,7 @@ import (
 // Pinezka: organizer leczenia rodziny (wyniki, wizyty, leki, skany).
 // Pełne MVP po JDG cashflow.
 func main() {
-	addr := getenv("ADDR", ":8090")
+	addr := getenv("ADDR", ":8092")
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -21,7 +21,7 @@ func main() {
 <p><a href="https://github.com/Oskarovsky/lekoteka">github.com/Oskarovsky/lekoteka</a></p>
 </body>`)
 	})
-	fmt.Println("Lekoteka pin → http://127.0.0.1" + addr)
+	fmt.Println("Lekoteka pin →", addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		panic(err)
 	}

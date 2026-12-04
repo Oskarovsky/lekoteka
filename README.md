@@ -17,6 +17,16 @@ Pinezka / init repo. Produkt właściwy: katalog wyników dzieci, planowane wizy
 Init only — implementacja po walidacji kierunku JDG cashflow.
 
 ```bash
-# placeholder
-echo "lekoteka"
+go run ./cmd/lekoteka
+# http://127.0.0.1:8092
 ```
+
+## Deploy
+
+DNS: `lekoteka.slyk.pl` **A** → `91.205.75.145`
+
+```bash
+./deploy/deploy-to-vps.sh
+```
+
+Port produkcyjny: `127.0.0.1:8092` (8090 zajęte przez dashboard.slyk.pl).
