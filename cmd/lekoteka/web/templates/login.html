@@ -1,0 +1,20 @@
+{{define "login"}}
+{{template "head" .}}
+<body>
+<div class="login-wrap"><div class="login-card">
+  <div class="center" style="margin-bottom:18px">
+    <div class="brand-lg">Leko<b>teka</b></div>
+    <p class="muted">Leki rodziny i przypomnienia</p>
+  </div>
+  {{if .Error}}<div class="notice err">Błędny e-mail lub hasło.</div>{{end}}
+  <div class="card">
+    <form method="post" action="/login">
+      <label class="field"><span class="cap">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field"><span class="cap">Hasło</span><input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn primary block" type="submit">Zaloguj</button>
+    </form>
+  </div>
+  <p class="center muted">Nie masz konta? <a href="/register">Załóż konto</a></p>
+</div></div>
+</body></html>
+{{end}}

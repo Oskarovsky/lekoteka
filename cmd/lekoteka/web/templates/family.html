@@ -1,0 +1,30 @@
+{{define "family"}}
+{{template "head" .}}
+<body>
+<header class="top"><div class="brand">Leko<b>teka</b></div><div class="sub">Rodzina</div></header>
+<div class="wrap">
+  {{$csrf := .CSRF}}
+  <h1 class="page">Rodzina</h1>
+  <p class="sub">Profile osób, którym prowadzisz leczenie.</p>
+
+  {{range .Data.Members}}
+  <div class="card"><div class="row">
+    <div style="flex:1"><b>{{.Name}}</b> <span class="muted">· {{.RelationLabel}}</span></div>
+    <form method="post" action="/family/{{.ID}}/delete" onsubmit="return confirm('Usunąć profil „{{.Name}}” wraz z lekami?')"><input type="hidden" name="csrf" value="{{$csrf}}">
+      <button class="btn sm danger" type="submit">Usuń</button></form>
+  </div></div>
+  {{end}}
+
+  <div class="card">
+    <form method="post" action="/family">
+      <input type="hidden" name="csrf" value="{{$csrf}}">
+      <label class="field"><span class="cap">Dodaj profil — imię</span><input type="text" name="name" placeholder="np. Zosia" required></label>
+      <label class="field"><span class="cap">Relacja</span>
+        <select name="relation"><option value="self">Ja</option><option value="child">Dziecko</option><option value="other">Inny</option></select></label>
+      <button class="btn primary block" type="submit">Dodaj profil</button>
+    </form>
+  </div>
+</div>
+{{template "tabs" .}}
+</body></html>
+{{end}}

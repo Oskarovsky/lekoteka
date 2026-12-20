@@ -1,0 +1,38 @@
+{{define "settings"}}
+{{template "head" .}}
+<body>
+<header class="top"><div class="brand">Leko<b>teka</b></div><div class="sub">Ustawienia</div></header>
+<div class="wrap">
+  {{$d := .Data}}
+  <h1 class="page">Ustawienia</h1>
+
+  <div class="card">
+    <b>Powiadomienia o lekach</b>
+    <p class="muted">Przypomnimy o każdej dawce i będziemy ponawiać, dopóki nie oznaczysz jej jako wziętej.</p>
+    {{if $d.PushAvailable}}
+    <button class="btn primary block" onclick="lekEnablePush(this)">Włącz powiadomienia na tym urządzeniu</button>
+    <button class="btn block mt" onclick="lekTestPush()">Wyślij testowe powiadomienie</button>
+    <p class="muted mt" style="font-size:12.5px">iPhone: najpierw dodaj Lekotekę do ekranu początkowego (Udostępnij → „Do ekranu początkowego"), potem włącz powiadomienia.</p>
+    {{else}}
+    <div class="notice err">Powiadomienia nie są skonfigurowane na serwerze (brak kluczy VAPID).</div>
+    {{end}}
+  </div>
+
+  <div class="card">
+    <b>Zasady przypominania</b>
+    <ul class="muted" style="margin:8px 0 0;padding-left:18px">
+      <li>Przypomnienie o porze dawki, ponawiane co <b>{{$d.Every}} min</b>, dopóki nie oznaczysz „wzięte".</li>
+      <li>Po <b>{{$d.StopH}} h</b> od terminu dawka oznaczana jest jako pominięta.</li>
+      <li>Cisza nocna: <b>{{$d.QuietFrom}}:00–{{$d.QuietTo}}:00</b> (bez powiadomień).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}">
+      <button class="btn block" type="submit">Wyloguj</button></form>
+  </div>
+  <p class="center muted" style="font-size:12px">Lekoteka to narzędzie organizacyjne, nie porada medyczna.</p>
+</div>
+{{template "tabs" .}}
+</body></html>
+{{end}}

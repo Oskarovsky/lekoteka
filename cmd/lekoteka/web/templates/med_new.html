@@ -1,0 +1,33 @@
+{{define "med_new"}}
+{{template "head" .}}
+<body>
+<header class="top"><div class="brand">Leko<b>teka</b></div><div class="sub">Nowy lek</div></header>
+<div class="wrap">
+  <a href="/meds" class="muted">‹ Leki</a>
+  <h1 class="page">Nowy lek</h1>
+  <div class="card">
+    <form method="post" action="/meds">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <label class="field"><span class="cap">Dla kogo</span>
+        <select name="member_id" required>
+          {{range .Data.Members}}<option value="{{.ID}}">{{.Name}} ({{.RelationLabel}})</option>{{end}}
+        </select></label>
+      <label class="field"><span class="cap">Nazwa leku</span><input type="text" name="name" placeholder="np. Amoksycylina" required></label>
+      <label class="field"><span class="cap">Dawka (opcjonalnie)</span><input type="text" name="dosage" placeholder="np. 1 tabletka 500 mg"></label>
+      <label class="field"><span class="cap">Godziny przyjmowania</span>
+        <div class="times">
+          <input type="time" name="time" value="08:00">
+          <input type="time" name="time">
+          <input type="time" name="time">
+        </div>
+        <span class="muted" style="font-size:12px">Puste pola pomijamy. O tych porach przypomnimy powiadomieniem.</span>
+      </label>
+      <label class="field"><span class="cap">Przyjmować do (opcjonalnie)</span><input type="date" name="end_date"></label>
+      <label class="field"><span class="cap">Notatka (opcjonalnie)</span><textarea name="notes" rows="2" placeholder="np. po jedzeniu"></textarea></label>
+      <button class="btn primary block" type="submit">Zapisz lek</button>
+    </form>
+  </div>
+</div>
+{{template "tabs" .}}
+</body></html>
+{{end}}

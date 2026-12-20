@@ -1,0 +1,21 @@
+{{define "register"}}
+{{template "head" .}}
+<body>
+<div class="login-wrap"><div class="login-card">
+  <div class="center" style="margin-bottom:18px">
+    <div class="brand-lg">Leko<b>teka</b></div>
+    <p class="muted">Załóż konto rodziny</p>
+  </div>
+  {{if .Error}}<div class="notice err">{{if eq .Error "zajęty"}}Ten e-mail jest już zajęty.{{else}}Sprawdź dane — hasło min. 6 znaków.{{end}}</div>{{end}}
+  <div class="card">
+    <form method="post" action="/register">
+      <label class="field"><span class="cap">Imię (opcjonalnie)</span><input type="text" name="name" autocomplete="name"></label>
+      <label class="field"><span class="cap">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="field"><span class="cap">Hasło (min. 6 znaków)</span><input type="password" name="password" autocomplete="new-password" required></label>
+      <button class="btn primary block" type="submit">Załóż konto</button>
+    </form>
+  </div>
+  <p class="center muted">Masz już konto? <a href="/login">Zaloguj się</a></p>
+</div></div>
+</body></html>
+{{end}}
