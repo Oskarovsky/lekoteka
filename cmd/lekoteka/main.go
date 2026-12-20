@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"embed"
+	"fmt"
 	"html/template"
 	"io/fs"
 	"log"
@@ -12,6 +13,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	webpush "github.com/SherClockHolmes/webpush-go"
 
 	"github.com/Oskarovsky/lekoteka/internal/auth"
 	"github.com/Oskarovsky/lekoteka/internal/config"
@@ -25,6 +28,16 @@ import (
 var webFS embed.FS
 
 func main() {
+	// Generator kluczy VAPID: `lekoteka genvapid` → linie do pliku env.
+	if len(os.Args) > 1 && os.Args[1] == "genvapid" {
+		priv, pub, err := webpush.GenerateVAPIDKeys()
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("LEKOTEKA_VAPID_PUBLIC=%s\nLEKOTEKA_VAPID_PRIVATE=%s\n", pub, priv)
+		return
+	}
+
 	cfg := config.Load()
 	forceIPv4() // prod bez IPv6 (push do zewn. serwerów)
 
