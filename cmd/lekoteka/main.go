@@ -1,35 +1,79 @@
+// Lekoteka — organizer leczenia rodziny: leki, dawki do odhaczania i przypomnienia push.
 package main
 
 import (
-	"fmt"
+	"context"
+	"embed"
+	"html/template"
+	"io/fs"
+	"log"
+	"net"
 	"net/http"
 	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/Oskarovsky/lekoteka/internal/auth"
+	"github.com/Oskarovsky/lekoteka/internal/config"
+	"github.com/Oskarovsky/lekoteka/internal/db"
+	"github.com/Oskarovsky/lekoteka/internal/push"
+	"github.com/Oskarovsky/lekoteka/internal/reminder"
+	"github.com/Oskarovsky/lekoteka/internal/web"
 )
 
-// Pinezka: organizer leczenia rodziny (wyniki, wizyty, leki, skany).
-// Pełne MVP po JDG cashflow.
+//go:embed all:web
+var webFS embed.FS
+
 func main() {
-	addr := getenv("ADDR", ":8092")
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		fmt.Fprint(w, `<!doctype html><meta charset=utf-8>
-<title>Lekoteka</title>
-<body style="font-family:system-ui;max-width:40rem;margin:10vh auto;padding:0 1rem">
-<h1>Lekoteka</h1>
-<p>Organizer leczenia rodziny — pinezka repo. Wkrótce: wyniki, wizyty, leki, zdjęcia/skany.</p>
-<p><a href="https://github.com/Oskarovsky/lekoteka">github.com/Oskarovsky/lekoteka</a></p>
-</body>`)
-	})
-	fmt.Println("Lekoteka pin →", addr)
-	if err := http.ListenAndServe(addr, mux); err != nil {
-		panic(err)
+	cfg := config.Load()
+	forceIPv4() // prod bez IPv6 (push do zewn. serwerów)
+
+	if dir := filepath.Dir(cfg.DBPath); dir != "" {
+		_ = os.MkdirAll(dir, 0o755)
 	}
+	database, err := db.Open(cfg.DBPath)
+	if err != nil {
+		log.Fatalf("baza (%s): %v", cfg.DBPath, err)
+	}
+	defer database.Close()
+
+	tmpl := template.Must(template.New("").Funcs(funcMap()).ParseFS(webFS, "web/templates/*.html"))
+	staticFS, err := fs.Sub(webFS, "web/static")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	am := auth.NewManager(cfg.SessionSecret, cfg.SecureCookie)
+	pusher := push.New(database, cfg.VAPIDPublic, cfg.VAPIDPrivate, cfg.VAPIDSubject)
+	srv := web.New(cfg, database, am, pusher, tmpl, staticFS)
+
+	go reminder.New(database, cfg, pusher).Run()
+
+	log.Printf("Lekoteka na %s (push=%v, reminder co %dmin, stop po %dh, cisza %d-%d)",
+		cfg.Addr, pusher.Available(), cfg.ReminderEvery, cfg.ReminderStop, cfg.QuietFrom, cfg.QuietTo)
+	server := &http.Server{Addr: cfg.Addr, Handler: srv.Routes(), ReadHeaderTimeout: 10 * time.Second}
+	log.Fatal(server.ListenAndServe())
 }
 
-func getenv(k, def string) string {
-	if v := os.Getenv(k); v != "" {
-		return v
+func forceIPv4() {
+	d := &net.Dialer{Timeout: 10 * time.Second}
+	tr := http.DefaultTransport.(*http.Transport).Clone()
+	tr.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		if network == "tcp" || network == "tcp6" {
+			network = "tcp4"
+		}
+		return d.DialContext(ctx, network, addr)
 	}
-	return def
+	http.DefaultTransport = tr
+}
+
+func funcMap() template.FuncMap {
+	return template.FuncMap{
+		"pct": func(a, b int) int {
+			if b == 0 {
+				return 0
+			}
+			return a * 100 / b
+		},
+	}
 }

@@ -1,0 +1,80 @@
+:root{
+  --ink:#0c1f2e; --sea:#2f7d73; --sea2:#3d9b8f; --bg:#f4f6f8; --card:#fff;
+  --line:#e6ebef; --mut:#6b7b86; --text:#1a2b36; --red:#d7483b; --amber:#d9880f;
+  --green:#2f9e63; --r:16px; --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:var(--sea);text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:calc(12px + var(--safe-t)) 14px calc(84px + var(--safe-b))}
+header.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:calc(10px + var(--safe-t)) 14px 10px}
+header.top .brand{font-weight:700;font-size:17px}
+header.top .brand b{color:#9fe0d4}
+header.top .sub{font-size:12px;color:rgba(255,255,255,.65)}
+
+h1.page{font-size:22px;font-weight:700;letter-spacing:-.4px;margin:4px 0 2px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.muted{color:var(--mut)}
+.row{display:flex;align-items:center;gap:12px}
+.spacer{flex:1}
+
+/* Dawka */
+.dose{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.dose .time{font-weight:800;font-size:17px;min-width:52px;color:var(--ink)}
+.dose .info{flex:1;min-width:0}
+.dose .name{font-weight:650}
+.dose .meta{font-size:12.5px;color:var(--mut)}
+.dose.taken{opacity:.6}
+.dose.taken .name{text-decoration:line-through}
+.dose.overdue{border-color:#f2c9c4;background:#fff7f6}
+.dose.overdue .time{color:var(--red)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.due{background:rgba(215,72,59,.12);color:var(--red)}
+.pill.ok{background:rgba(47,158,99,.14);color:var(--green)}
+.pill.miss{background:#eef1f3;color:var(--mut)}
+
+/* Przycisk „wziąłem" — duży, kciukowy */
+.take{width:48px;height:48px;border-radius:50%;border:2px solid var(--sea);background:#fff;color:var(--sea);
+  font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.take:active{transform:scale(.94)}
+.take.done{background:var(--green);border-color:var(--green);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
+  background:#fff;color:var(--text);padding:10px 14px;border-radius:12px;font-size:14px;font-weight:650;cursor:pointer}
+.btn:hover{background:#f7f9fa}
+.btn.primary{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.primary:active{transform:scale(.99)}
+.btn.block{width:100%}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.danger{color:var(--red);border-color:#f0c9c5}
+
+label.field{display:block;margin-bottom:14px}
+label.field .cap{display:block;font-size:12.5px;font-weight:650;color:var(--mut);margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fbfcfd}
+input[type=time]{width:auto}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea2);box-shadow:0 0 0 3px rgba(61,155,143,.15)}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+
+.notice{padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:14px}
+.notice.info{background:rgba(47,125,115,.1);color:var(--sea)}
+.notice.err{background:rgba(215,72,59,.1);color:var(--red)}
+
+.progress{height:8px;border-radius:999px;background:#e8edf0;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--sea2),var(--sea))}
+
+/* Dolne taby */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:var(--safe-b);z-index:10}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 7px;color:var(--mut);font-size:11px;font-weight:650;min-height:54px;justify-content:center}
+.tabs a .ic{font-size:20px;line-height:1}
+.tabs a.on{color:var(--sea)}
+
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:380px}
+.brand-lg{font-weight:800;font-size:26px;letter-spacing:-.6px;color:var(--ink)}
+.brand-lg b{color:var(--sea)}
+.center{text-align:center}
+.mt{margin-top:14px}

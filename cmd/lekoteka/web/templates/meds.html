@@ -1,0 +1,32 @@
+{{define "meds"}}
+{{template "head" .}}
+<body>
+<header class="top"><div class="brand">Leko<b>teka</b></div><div class="sub">Leki</div></header>
+<div class="wrap">
+  {{$csrf := .CSRF}}
+  <div class="row"><h1 class="page">Leki</h1><div class="spacer"></div><a class="btn primary sm" href="/meds/new">+ Dodaj</a></div>
+  <p class="sub">Leki z godzinami przyjmowania. Dawki pojawią się w „Dziś".</p>
+
+  {{range .Data.Meds}}
+  <div class="card" style="{{if not .Active}}opacity:.6{{end}}">
+    <div class="row">
+      <div class="info" style="flex:1">
+        <div class="name"><b>{{.Name}}</b>{{if .Dosage}} <span class="muted">· {{.Dosage}}</span>{{end}}</div>
+        <div class="meta muted">{{.MemberName}} · {{if .Times}}{{range $i,$t := .Times}}{{if $i}}, {{end}}{{$t}}{{end}}{{else}}bez godzin{{end}}{{if not .Active}} · wstrzymany{{end}}</div>
+        {{if .Notes}}<div class="meta muted">{{.Notes}}</div>{{end}}
+      </div>
+    </div>
+    <div class="row mt" style="gap:8px">
+      <form method="post" action="/meds/{{.ID}}/active"><input type="hidden" name="csrf" value="{{$csrf}}"><input type="hidden" name="active" value="{{if .Active}}0{{else}}1{{end}}">
+        <button class="btn sm" type="submit">{{if .Active}}Wstrzymaj{{else}}Wznów{{end}}</button></form>
+      <form method="post" action="/meds/{{.ID}}/delete" onsubmit="return confirm('Usunąć lek „{{.Name}}” i jego dawki?')"><input type="hidden" name="csrf" value="{{$csrf}}">
+        <button class="btn sm danger" type="submit">Usuń</button></form>
+    </div>
+  </div>
+  {{else}}
+  <div class="card center"><p style="font-size:34px">📋</p><p><b>Brak leków</b></p><p class="muted">Dodaj pierwszy lek z godzinami przyjmowania.</p><a class="btn primary mt" href="/meds/new">+ Dodaj lek</a></div>
+  {{end}}
+</div>
+{{template "tabs" .}}
+</body></html>
+{{end}}
